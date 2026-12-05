@@ -846,6 +846,7 @@ import{t as e}from"./vendor-supabase-BCPLnydU.js";(function(){let e=document.cre
     </section>
   `}
     ${r.length?``:`<div class="welcome-strip"><div class="welcome-icon">${A(`paw`,22)}</div><div><strong>和熊熊一起，记下生活的每一份小确幸 🐾</strong><p>随时记下一笔，让生活温暖而清晰。</p></div>${K(`记下第一笔 `+A(`arrow`,16),`add`,`text-btn`)}${K(`导入账单`,`go-import`,`btn small`)}</div>`}
+    <div class="analysis-stack">
     <div class="dashboard-grid">
       <section class="panel trend-panel">
         <div class="panel-heading">
@@ -871,7 +872,8 @@ import{t as e}from"./vendor-supabase-BCPLnydU.js";(function(){let e=document.cre
         ${V.breakdownTab===`channel`?`${ri(i)}<div class="payment-footnote">只统计支出与退款；账户划转不会被当作收入或支出。</div>`:ni(i,r,V.month,!1)}
       </section>
     </div>
-    ${$r(i,r)}`}function $r(e,t){let n=V.wordCloudMode===`count`?`count`:`amount`,r=Ee(e,t,{mode:n,limit:26}),i=``,a=``;if(!r.items.length)i=`<div class="wordcloud-stage is-empty"><div class="empty-state wordcloud-empty">${A(`sparkles`,28)}<p>记录本月支出后，这里会浮现你的专属消费词云 🐾</p></div></div>`;else{let e=Qe(r.items,{mode:n});i=`
+    ${$r(i,r)}
+    </div>`}function $r(e,t){let n=V.wordCloudMode===`count`?`count`:`amount`,r=Ee(e,t,{mode:n,limit:26}),i=``,a=``;if(!r.items.length)i=`<div class="wordcloud-stage is-empty"><div class="empty-state wordcloud-empty">${A(`sparkles`,28)}<p>记录本月支出后，这里会浮现你的专属消费词云 🐾</p></div></div>`;else{let e=Qe(r.items,{mode:n});i=`
       <div class="wordcloud-stage" data-wordcloud-stage>
         <div class="wordcloud-info-bar" aria-live="polite">
           <span class="wc-bar-hint">悬停词条预览明细，点击直达对应账单</span>
