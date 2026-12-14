@@ -1,0 +1,8 @@
+{
+  "version": "1.3.2",
+  "versionCode": 6,
+  "apkUrl": "https://github.com/Edisonhuang22/yibi-pages/releases/download/app-v1.3.2/xiaoben-ledger.apk",
+  "apkSizeBytes": 4613441,
+  "pageUrl": "https://github.com/Edisonhuang22/yibi-pages/releases/tag/app-v1.3.2",
+  "notes": "- 启用固定签名证书，今后可在软件内直接无缝覆盖更新\n- 切换至公开更新源，修复软件内检查更新提示「暂未获取到版本信息」\n- 修复「近期明细 (4×4)」桌面小组件载入异常问题\n- 优化全新安装首次登录同步顺序与网络抖动自动重试"
+}
