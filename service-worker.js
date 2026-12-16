@@ -1,4 +1,4 @@
-const CACHE = 'yibi-static-v51';
+const CACHE = 'yibi-static-v52';
 const CORE = ['./', './index.html', './manifest.webmanifest', './favicon.png', './favicon.svg', './icons/icon-192.png', './icons/apple-touch-icon.png', './icons/tabs/analysis.webp', './icons/tabs/transactions.webp', './icons/tabs/assets.webp', './icons/tabs/reports.webp', './icons/tabs/data.webp'];
 
 self.addEventListener('install', event => {
@@ -20,7 +20,7 @@ self.addEventListener('fetch', event => {
   if (event.request.method !== 'GET') return;
   const url = new URL(event.request.url);
   if (url.origin !== self.location.origin) return;
-  if (url.pathname.startsWith('/api/')) return;
+  if (url.pathname.startsWith('/api/') || url.pathname.startsWith('/src/') || url.pathname.startsWith('/@') || url.pathname.startsWith('/node_modules/')) return;
 
   // 1. Navigation requests: Network with 2.5s timeout, falling back to cache immediately
   if (event.request.mode === 'navigate') {
