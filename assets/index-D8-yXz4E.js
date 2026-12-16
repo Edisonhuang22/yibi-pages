@@ -576,61 +576,57 @@ import{t as e}from"./vendor-supabase-BCPLnydU.js";(function(){let e=document.cre
       </span>
       <span class="switcher-chevron">${A(`down`,13)}</span>
     </button>
-  `}function mi(){hi(),nr.showModal()}function hi(){let e=Ht(),t=W.user?.id||``,n=X();nr.innerHTML=`
+  `}function mi(){hi(),nr.showModal()}function hi(){let e=Ht(),t=W.user?.id||``,n=[...e].sort((e,n)=>e.id===t?-1:+(n.id===t)),r=e=>{let t=!!e.isTrip,n=t?`${z}icons/mascots/two-bears-only.webp`:e.role===`yier`?`${z}icons/mascots/yier.webp`:e.role===`bubu`?`${z}icons/mascots/bubu.webp`:``,r=t?`✈️`:e.role===`yier`?`🐼`:e.role===`bubu`?`🐻`:`👤`;return n?`<div class="saved-account-avatar ${t?`is-trip`:``}"><img src="${n}" alt="${K(e.name)}" width="36" height="36" data-fallback="emoji" data-emoji="${r}"></div>`:`<div class="saved-account-avatar"><span>${r}</span></div>`},i=W.status===`synced`?`云端已同步`:W.status===`syncing`||W.status===`loading`?`正在同步…`:W.status===`queued`?`有待同步修改`:W.status===`conflict`?`存在同步冲突`:`连接待核对`;nr.innerHTML=`
     <div class="switch-dialog-content">
-      <div class="dialog-header">
+      <div class="dialog-header switch-dialog-header">
         <div>
-          <span class="eyebrow">FAST SWITCHER</span>
-          <h2>账本快捷切换</h2>
+          <span class="eyebrow">ACCOUNTS & LEDGERS</span>
+          <h2>切换账本</h2>
         </div>
-        ${q(A(`close`,21),`close-switch-dialog`,`icon-btn`,`type="button" aria-label="关闭窗口"`)}
+        ${q(A(`close`,20),`close-switch-dialog`,`icon-btn`,`type="button" aria-label="关闭窗口"`)}
       </div>
 
-      <p style="color:var(--text-secondary);font-size:13px;margin:8px 0 16px;line-height:1.5;">
-        已在当前设备安全保存的账本凭据，点击即可秒级免密切换。日常开销与游玩账目清晰独立。
-      </p>
-
       <div class="saved-account-list">
-        ${e.length?e.map(e=>{let n=e.id===t,r=!!e.isTrip,i=r?`✈️`:e.role===`yier`?`🐼`:e.role===`bubu`?`🐻`:`👤`;return`
-            <div class="saved-account-card ${n?`active`:``}">
-              <div class="saved-account-avatar">${i}</div>
+        ${n.length?n.map(e=>{let n=e.id===t,i=!!e.isTrip;return`
+            <div class="saved-account-card ${n?`active`:``} ${i?`is-trip-card`:``}">
+              ${r(e)}
               <div class="saved-account-meta">
-                <h4>${K(e.name)}</h4>
-                <p>${K(e.email||`已连接账号`)}</p>
-                <div class="saved-account-tags">
-                  <span class="switcher-mode-badge ${r?`trip-badge`:`personal-badge`}">${r?`🌲 游玩专属`:`🏠 日常账本`}</span>
-                  ${n?`<span class="active-tag">当前使用中 ✓</span>`:``}
+                <div class="saved-account-title-row">
+                  <h4>${K(e.name)}</h4>
+                  <span class="switcher-mode-badge ${i?`trip-badge`:`personal-badge`}">${i?`🌲 游玩`:`🏠 日常`}</span>
                 </div>
+                <p>${K(e.email||`已连接账号`)}</p>
               </div>
               <div class="saved-account-actions">
                 ${n?`
-                  <button class="account-type-toggle-btn" data-action="toggle-account-trip" data-id="${K(e.id)}">
-                    设为${r?`日常`:`游玩`}
+                  <span class="active-pill" aria-label="当前使用中">当前 ✓</span>
+                  <button type="button" class="switch-mode-link" data-action="toggle-account-trip" data-id="${K(e.id)}" title="切换此账号的账本类型">
+                    改为${i?`日常`:`游玩`}
                   </button>
                 `:`
-                  <button class="btn secondary" data-action="switch-account" data-id="${K(e.id)}" style="min-height:30px;padding:3px 12px;font-size:12px;">切换</button>
-                  <button class="text-btn danger" data-action="remove-account" data-id="${K(e.id)}" style="font-size:12px;padding:4px;" title="仅移除本机快捷记录">移除</button>
+                  <button type="button" class="btn small primary switch-go-btn" data-action="switch-account" data-id="${K(e.id)}">切换</button>
+                  <button type="button" class="icon-btn switch-remove-btn" data-action="remove-account" data-id="${K(e.id)}" title="仅移除本机快捷记录" aria-label="移除本机快捷记录">${A(`trash`,15)}</button>
                 `}
               </div>
             </div>
           `}).join(``):`
-          <div class="empty-state" style="padding:24px 16px;text-align:center;">
-            <p style="color:var(--text-secondary);font-size:13px;margin:0;">当前暂无保存的账号，点击下方登录账本即可自动保存。</p>
+          <div class="switch-empty-state">
+            <span class="switch-empty-emoji">🐾</span>
+            <p>当前设备还没有保存的账本账号</p>
+            <small>登录后将自动保存凭据，后续可一键切换</small>
           </div>
         `}
       </div>
 
-      <div style="display:flex;flex-direction:column;gap:10px;margin-top:16px;">
-        <button class="btn primary" data-action="add-new-account" type="button" style="width:100%;">
-          + 连接 / 登录新账本账号
+      <div class="switch-dialog-footer">
+        <button class="btn primary full switch-add-btn" data-action="add-new-account" type="button">
+          ${A(`plus`,16)} 添加 / 登录其他账本
         </button>
         ${W.user?`
-          <div style="display:flex;justify-content:center;gap:14px;flex-wrap:wrap;">
-            <button class="text-btn" data-action="quick-toggle-current-mode" type="button" style="font-size:12px;color:var(--text-secondary);padding:6px;">
-              设为「${n?`日常账本 🏠`:`游玩账本 🌲`}」
-            </button>
-            <button class="text-btn" data-action="manage-connection-from-switcher" type="button" style="font-size:12px;color:var(--text-secondary);padding:6px;">
-              🛡️ 管理连接 / 退出登录
+          <div class="switch-footer-bar">
+            <span class="switch-sync-hint"><i class="switch-sync-dot ${W.status===`synced`?`ok`:``}"></i>${i}</span>
+            <button class="text-btn switch-manage-btn" data-action="manage-connection-from-switcher" type="button">
+              ${A(`shield`,14)} 管理连接 / 退出登录
             </button>
           </div>
         `:``}
