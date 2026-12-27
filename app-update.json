@@ -1,8 +1,8 @@
 {
-  "version": "1.3.4",
-  "versionCode": 8,
-  "apkUrl": "https://github.com/Edisonhuang22/yibi-pages/releases/download/app-v1.3.4/xiaoben-ledger.apk",
+  "version": "1.4.0",
+  "versionCode": 9,
+  "apkUrl": "https://github.com/Edisonhuang22/yibi-pages/releases/download/app-v1.4.0/xiaoben-ledger.apk",
   "apkSizeBytes": 4613737,
-  "pageUrl": "https://github.com/Edisonhuang22/yibi-pages/releases/tag/app-v1.3.4",
-  "notes": "- 新增安卓原生触觉震动反馈（资产卡片长按、拖拽换位与松手落位）\n- 同步 v67 网页端精简分析页、丝滑曲线面积图与长按卡片同质感菜单\n- 资产页面全面升级为拉丝钛金金属卡片与专属凹刻底图\n- 支持软件内直接无缝覆盖更新"
+  "pageUrl": "https://github.com/Edisonhuang22/yibi-pages/releases/tag/app-v1.4.0",
+  "notes": "- 新增原生极简半屏快速记账弹窗（内置数字键盘、分类与账户胶囊、桌面小组件与长按快捷方式直达秒开）\n- 新增微信/支付宝支付通知监听一键记账（自动识别金额、收支类型、商户与分类，支持通知栏一键记一笔或忽略）\n- 网页端「数据与备份」页新增快速记账与通知监听管理卡片（授权引导、开关与待同步队列刷新）\n- 支持软件内直接无缝覆盖更新"
 }
