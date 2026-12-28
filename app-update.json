@@ -1,8 +1,8 @@
 {
-  "version": "1.4.0",
-  "versionCode": 9,
-  "apkUrl": "https://github.com/Edisonhuang22/yibi-pages/releases/download/app-v1.4.0/xiaoben-ledger.apk",
+  "version": "1.4.1",
+  "versionCode": 10,
+  "apkUrl": "https://github.com/Edisonhuang22/yibi-pages/releases/download/app-v1.4.1/xiaoben-ledger.apk",
   "apkSizeBytes": 4635801,
-  "pageUrl": "https://github.com/Edisonhuang22/yibi-pages/releases/tag/app-v1.4.0",
-  "notes": "- 新增原生极简半屏快速记账弹窗（内置数字键盘、分类与账户胶囊、桌面小组件与长按快捷方式直达秒开）\n- 新增微信/支付宝支付通知监听一键记账（自动识别金额、收支类型、商户与分类，支持通知栏一键记一笔或忽略）\n- 网页端「数据与备份」页新增快速记账与通知监听管理卡片（授权引导、开关与待同步队列刷新）\n- 支持软件内直接无缝覆盖更新"
+  "pageUrl": "https://github.com/Edisonhuang22/yibi-pages/releases/tag/app-v1.4.1",
+  "notes": "- 新增仅监听微信的无障碍支付与转账识别服务（本地提取金额与对方名称后提醒快速记账，不读取其他应用内容或上传屏幕文字）\n- 优化微信支付通知监听与无障碍识别去重逻辑，避免同一笔交易重复提醒\n- 同步包含近期网页端优化（账单明细玻璃卡片与自定义筛选菜单、资产卡包与移动端动画流畅度优化）\n- 支持软件内直接无缝覆盖更新"
 }
