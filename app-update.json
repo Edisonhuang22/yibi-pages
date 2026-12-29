@@ -1,8 +1,8 @@
 {
-  "version": "1.4.1",
-  "versionCode": 10,
-  "apkUrl": "https://github.com/Edisonhuang22/yibi-pages/releases/download/app-v1.4.1/xiaoben-ledger.apk",
-  "apkSizeBytes": 4635801,
-  "pageUrl": "https://github.com/Edisonhuang22/yibi-pages/releases/tag/app-v1.4.1",
-  "notes": "- 新增仅监听微信的无障碍支付与转账识别服务（本地提取金额与对方名称后提醒快速记账，不读取其他应用内容或上传屏幕文字）\n- 优化微信支付通知监听与无障碍识别去重逻辑，避免同一笔交易重复提醒\n- 同步包含近期网页端优化（账单明细玻璃卡片与自定义筛选菜单、资产卡包与移动端动画流畅度优化）\n- 支持软件内直接无缝覆盖更新"
+  "version": "1.4.2",
+  "versionCode": 11,
+  "apkUrl": "https://github.com/Edisonhuang22/yibi-pages/releases/download/app-v1.4.2/xiaoben-ledger.apk",
+  "apkSizeBytes": 4636417,
+  "pageUrl": "https://github.com/Edisonhuang22/yibi-pages/releases/tag/app-v1.4.2",
+  "notes": "- 移除原有微信/支付宝通知监听功能，保留微信无障碍识别\n- 增强微信无障碍采集稳定性：节点上限提升至 400、深度 30，增加 event.getSource() 兜底\n- 修复微信转账详情页「对方已收款」误判为收入的问题，并补充「转账详情 / 转账说明」锚点\n- 客户端卡片新增「最近识别」诊断状态，便于排查是否被系统拦截或未命中关键词"
 }
